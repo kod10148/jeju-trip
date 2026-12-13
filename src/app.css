@@ -1,0 +1,127 @@
+/* ---------- 폰 우선: 지도 위, 날짜별 카드 아래 · PC(900px~)는 지도 왼쪽 + 카드 오른쪽 ---------- */
+:root{--m1:#1769d1;--m2:#d35400;--m3:#c2185b;--brand:#17383a;--accent:#e8492a;--ink:#1d2a2b;--mut:#646e6d;--line:#ebe5dc;--cream:#f8f4ee;color-scheme:light}
+/*@LEAFLET_CSS*/
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+a{color:inherit}
+button,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+
+.hd{padding:10px 14px 9px;background:#fff;border-bottom:1px solid var(--line)}
+.hd h1{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.02em}
+.hd h1 em{font-style:normal;color:var(--accent)}
+.hd p{margin:1px 0 0;color:var(--mut);font-size:12.5px}
+
+/* map */
+.mapwrap{position:relative;height:60vh;height:60dvh;min-height:340px;max-height:720px}
+#lmap{position:absolute;inset:0;background:#acd4f4}
+.chips{position:absolute;z-index:800;left:10px;right:10px;top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{pointer-events:auto;flex:none;display:inline-flex;align-items:center;gap:6px;font:700 14px/1 "IBM Plex Sans KR",sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #d9d3c9;background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.15);cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--c,var(--brand));border-color:var(--c,var(--brand));color:#fff}
+.chips .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button[aria-pressed=true] .dot{background:#fff}
+.chips small{display:none;font-size:12px;font-weight:500}
+.mbtn{position:absolute;z-index:800;left:10px;bottom:10px;font:700 13px/1 "IBM Plex Sans KR",sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #d9d3c9;background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.15);cursor:pointer}
+.mapwrap.full{position:fixed;inset:0;z-index:1000;height:auto;max-height:none}
+.leaflet-container{font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+.leaflet-container a{color:#0a58ca}
+.leaflet-control-attribution{font-size:10px}
+.leaflet-top.leaflet-right{top:56px}
+@media(pointer:coarse){.leaflet-control-zoom{display:none}}
+
+/* vector fallback map labels */
+.tiles-on .leaflet-base-pane,.tiles-on .leaflet-roads-pane,.tiles-on .leaflet-names-pane{display:none}
+.pl{pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);position:absolute;font:500 12px/1.2 "IBM Plex Sans KR",sans-serif;color:#7b7a76;text-shadow:0 0 2px #f6f4ef,0 0 2px #f6f4ef,0 0 3px #f6f4ef}
+.pl.city{font-weight:700;font-size:14px;color:#3a3a3a}
+.pl.mt{color:#4b7a3e;font-weight:700}
+.pl.poi{color:#5a5a5a;font-weight:600}
+.pl.sea{color:#4f86b8;font-style:italic;text-shadow:none;font-size:13px}
+.z-lo .pl.minor,.z-lo .shield{display:none}
+.shield{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font:700 10.5px/1 "IBM Plex Sans KR",sans-serif;color:#6b4e00;background:#ffe08a;border:1px solid #d9b13d;border-radius:4px;padding:2px 4px}
+.hub{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font:700 12px/1 "IBM Plex Sans KR",sans-serif;color:#fff;background:#4a4a4a;border-radius:999px;padding:4px 8px;box-shadow:0 1px 3px rgb(0 0 0/.3)}
+
+/* pins: 날짜 색 동그라미 안에 순서 번호, 옆에 이름표 */
+.stopm .w{position:absolute;left:0;top:0}
+.stopm .pin{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px rgb(0 0 0/.45);color:#fff;font:700 14px/25px "IBM Plex Sans KR",sans-serif;text-align:center;cursor:pointer}
+.stopm .lb{position:absolute;white-space:nowrap;font:700 12.5px/18px "IBM Plex Sans KR",sans-serif;color:#1d1d1d;background:rgb(255 255 255/.95);border:1px solid color-mix(in srgb,var(--c) 50%,#fff);border-radius:6px;padding:0 6px;box-shadow:0 1px 2px rgb(0 0 0/.18);cursor:pointer}
+.stopm .lb.r{left:19px;top:-10px}.stopm .lb.l{right:19px;top:-10px}
+.stopm .lb.t{left:0;top:-41px;transform:translateX(-50%)}.stopm .lb.b{left:0;top:19px;transform:translateX(-50%)}
+.stopm .lb.h{display:none}
+.pins-sm .stopm .pin{left:-11px;top:-11px;width:22px;height:22px;border-width:2px;font-size:11.5px;line-height:18px}
+.pins-sm .stopm .lb.r{left:14px}.pins-sm .stopm .lb.l{right:14px}.pins-sm .stopm .lb.t{top:-36px}.pins-sm .stopm .lb.b{top:14px}
+.stopm.sel .pin{transform:scale(1.25);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent),0 2px 6px rgb(0 0 0/.4)}
+.arw{position:absolute;width:0;height:0;margin:-5px 0 0 -4px;border-left:9px solid var(--c);border-top:5px solid transparent;border-bottom:5px solid transparent;filter:drop-shadow(0 0 1px #fff)}
+.arw.h{display:none}
+
+/* popup + 장소 펼침 공통 */
+.pop{font:14px/1.5 "IBM Plex Sans KR",sans-serif;color:#1d1d1d;width:min(250px,68vw)}
+.pop .d{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);font-weight:700}
+.pop .d u{text-decoration:none;color:#fff;background:var(--c);border-radius:6px;padding:0 6px}
+.pop b{display:block;font-size:16px;margin:3px 0 0;line-height:1.35}
+.leaflet-popup-content{margin:12px 14px}
+.leaflet-popup-content .one{margin:6px 0 10px}.leaflet-popup-content .more p{margin:2px 0 6px}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.one{margin:4px 0 8px;color:#3a4445}
+.navb{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:10px;background:#03c75a;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.more>summary{display:inline-block;margin-top:6px;padding:6px 0;font-size:13px;font-weight:600;color:var(--mut)}
+.more>summary::after{content:" ▾"}
+.more[open]>summary::after{content:" ▴"}
+.more p{margin:2px 0 6px;color:var(--mut);font-size:13.5px}
+
+/* day cards */
+.days{padding:12px 12px 28px;display:flex;flex-direction:column;gap:10px}
+.days>*{flex:none}
+details.day{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;overflow:hidden}
+details.day>summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:11px 40px 12px 14px}
+details.day>summary::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+details.day[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.dn{font-weight:700;color:var(--c)}
+.dd{font-size:14px;color:var(--mut);font-weight:600}
+.today{font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 8px}
+details.day>summary b{flex-basis:100%;font-size:16px;line-height:1.4}
+.lead{margin:0;padding:0 14px 10px;color:var(--mut);font-size:13.5px}
+.sl{list-style:none;margin:0;padding:0}
+.sl>li{border-top:1px solid #f1ece4}
+.st>summary{display:grid;grid-template-columns:24px 44px minmax(0,1fr);gap:10px;align-items:center;padding:9px 14px;min-height:48px}
+.st[open]>summary{background:color-mix(in srgb,var(--c) 8%,#fff)}
+.st .no{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 12.5px/24px "IBM Plex Sans KR",sans-serif;text-align:center}
+.st .no.x{background:none;border:2px dotted #c9c2b6;width:14px;height:14px;margin-left:5px}
+.st time{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.nm{font-weight:600;line-height:1.4}
+.in{padding:0 14px 12px 48px}
+.stay{margin:0;padding:10px 14px;background:color-mix(in srgb,var(--c) 7%,#fff);border-top:1px solid #f1ece4;font-size:14px}
+.stay b{color:var(--c)}
+
+/* info */
+details.info{background:#fff;border:1px solid var(--line);border-radius:14px}
+details.info>summary{padding:13px 14px;font-weight:700}
+details.info>summary::after{content:" ▾";color:var(--mut)}
+details.info[open]>summary::after{content:" ▴"}
+.info .c{padding:0 14px 12px;font-size:14px}
+.info h3{font-size:15px;margin:12px 0 4px}
+.info ul{margin:0;padding-left:1.1em}
+.info li{margin:3px 0}
+.note{margin:0 0 8px;color:var(--mut)}
+ul.hrs{list-style:none;padding:0}
+.hrs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:7px 0;border-top:1px solid #f1ece4}
+.hrs b{flex:1 1 10em}.hrs .v{flex:none}
+.hrs small{flex-basis:100%;color:var(--mut);font-size:13px}
+.v{font-weight:700;white-space:nowrap;font-size:13px}
+.v.ok{color:#0b7a4b}.v.warn{color:#a35a00}.v.no{color:#b3203a}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.foot{margin:4px 2px 0;color:var(--mut);font-size:12.5px}
+
+@media(min-width:900px){
+ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ .hd{display:flex;align-items:baseline;gap:14px;padding:12px 18px}
+ .hd h1{font-size:22px}
+ .app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px)}
+ .mapwrap{height:auto;max-height:none;min-height:0}
+ .days{overflow-y:auto;border-left:1px solid var(--line);padding:14px}
+ .chips{right:auto}
+ .chips small{display:inline}
+}
