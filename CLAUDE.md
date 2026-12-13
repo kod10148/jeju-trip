@@ -4,14 +4,15 @@
 
 ## 폴더 구조
 - `index.html` — 완성본(빌드 결과). 이 파일 하나만 올리면 사이트가 됨. **직접 고치지 말 것.**
-- `src/src.html` — 화면 뼈대 + 일정 데이터(`const DAYS=[...]` 202행~, 영업시간표 `const HRS=[...]` 252행~)
+- `src/src.html` — 화면 뼈대 (일정은 `data/trip.js`를 불러옴)
+- `data/trip.js` — **일정 데이터** `DAYS` + 영업시간표 `HRS`. 빌드 없이 이 파일만 고쳐 커밋하면 반영 (맨 위에 고치는 법)
 - `src/app.css` — 상단·목록·지도 핀 스타일
 - `src/map.js` — Leaflet 지도(핀, 동선, 필터, 목록). 46행에 OSM 타일, 타일이 안 뜨면 직접 그린 벡터 지도(data/)로 대체
 - `data/base.json`, `data/roads.txt` — 벡터 지도용 해안선·읍면·도로
 - `vendor/leaflet.*` — Leaflet 1.9.4
 - `build.py` — `python build.py` 로 위 파일을 합쳐 `index.html` 생성
 
-수정 순서: src/ 고치기 → `python build.py` → 브라우저로 `index.html` 열어 확인.
+일정만 바꿀 땐 `data/trip.js`만 고치면 끝. 화면·지도 수정 순서: src/ 고치기 → `python build.py` → 브라우저로 `index.html` 열어 확인.
 
 ## 일정 데이터 형식 (DAYS 안의 stop)
 `{t:'시간', n:'이름', tag:'밥|카페|술|숙소|쇼핑|시장|간식|이동|...', d:'설명', tip:'팁', mv:'이동 안내', ll:[경도,위도], e:1(제주에디 지도 장소), m:'지도 라벨', q:'네이버 검색어'}`
